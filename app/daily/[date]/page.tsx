@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import PlayCard from "@/components/PlayCard";
 import SubscribeForm from "@/components/SubscribeForm";
 import { formatDateCN, getAllIssues, getIssueByDate } from "@/lib/content";
-import { SITE_NAME, siteUrl } from "@/lib/site";
+import { SITE_NAME, siteUrl, OG_IMAGE } from "@/lib/site";
 
 export function generateStaticParams() {
   return getAllIssues().map((i) => ({ date: i.date }));
@@ -30,6 +30,7 @@ export async function generateMetadata({
       title: `${issue.title}｜${SITE_NAME} ${date}`,
       description,
       url: `${siteUrl()}/daily/${date}`,
+      images: [OG_IMAGE],
       publishedTime: `${date}T08:30:00+08:00`,
     },
   };

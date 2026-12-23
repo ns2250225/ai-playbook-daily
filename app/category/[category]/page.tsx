@@ -6,7 +6,7 @@ import {
   getPlaysByCategory,
   getUsedCategories,
 } from "@/lib/content";
-import { CATEGORY_EMOJI, SITE_NAME, siteUrl } from "@/lib/site";
+import { CATEGORY_EMOJI, SITE_NAME, siteUrl, OG_IMAGE } from "@/lib/site";
 
 export function generateStaticParams() {
   return getUsedCategories().map((category) => ({ category }));
@@ -33,6 +33,7 @@ export async function generateMetadata({
       title: `AI ${category}玩法合集｜${SITE_NAME}`,
       description,
       url: `${siteUrl()}/category/${encodeURIComponent(category)}`,
+      images: [OG_IMAGE],
     },
   };
 }

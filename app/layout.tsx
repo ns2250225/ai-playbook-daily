@@ -8,6 +8,7 @@ import {
   CATEGORY_EMOJI,
   SITE_DESCRIPTION,
   SITE_NAME,
+  OG_IMAGE,
   SITE_TAGLINE,
   siteUrl,
 } from "@/lib/site";
@@ -38,9 +39,11 @@ export const metadata: Metadata = {
     title: `${SITE_NAME}｜${SITE_TAGLINE}`,
     description: SITE_DESCRIPTION,
     url: siteUrl(),
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
+    images: [OG_IMAGE.url],
     title: `${SITE_NAME}｜${SITE_TAGLINE}`,
     description: SITE_DESCRIPTION,
   },

@@ -10,7 +10,7 @@ import {
   getRelatedPlays,
   type PlayWithDate,
 } from "@/lib/content";
-import { CATEGORY_EMOJI, SITE_NAME, siteUrl } from "@/lib/site";
+import { CATEGORY_EMOJI, SITE_NAME, siteUrl, OG_IMAGE } from "@/lib/site";
 
 export function generateStaticParams() {
   return getAllPlays().map((p) => ({ slug: p.slug }));
@@ -34,6 +34,7 @@ export async function generateMetadata({
       title: `${play.title}｜${SITE_NAME}`,
       description: play.summary,
       url: `${siteUrl()}/play/${play.slug}`,
+      images: [OG_IMAGE],
       publishedTime: `${play.date}T08:30:00+08:00`,
       tags: play.tags,
     },
