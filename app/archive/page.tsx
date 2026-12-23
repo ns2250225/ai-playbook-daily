@@ -5,7 +5,7 @@ import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "往期归档",
-  description: `${SITE_NAME}全部往期归档：按日期浏览每天收录的 AI 玩法，来自知乎、小红书、X、Reddit、Product Hunt 等平台。`,
+  description: `${SITE_NAME}全部往期归档：按日期浏览每天收录的 AI 玩法，来自知乎、小红书、X、Threads、YouTube、Reddit、Product Hunt 等平台。`,
   alternates: { canonical: "/archive" },
 };
 

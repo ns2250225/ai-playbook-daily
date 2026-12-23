@@ -20,7 +20,7 @@ export async function generateMetadata({
   const { category: raw } = await params;
   const category = decodeURIComponent(raw);
   const plays = getPlaysByCategory(category);
-  const description = `${SITE_NAME}「${category}」分类：共 ${plays.length} 条 AI ${category}玩法，来自知乎、小红书、X、Reddit 等平台，每条都附可照着做的步骤。最新：${plays
+  const description = `${SITE_NAME}「${category}」分类：共 ${plays.length} 条 AI ${category}玩法，来自知乎、小红书、X、Threads、YouTube、Reddit 等平台，每条都附可照着做的步骤。最新：${plays
     .slice(0, 3)
     .map((p) => p.title)
     .join("；")}。`;

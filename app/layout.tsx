@@ -91,7 +91,7 @@ export default function RootLayout({
               <div>
                 <p className="footer-brand">{SITE_NAME}</p>
                 <p className="footer-desc">
-                  每天联网收集知乎、小红书、X、Reddit、Product Hunt
+                  每天联网收集知乎、小红书、X、Threads、YouTube、Reddit、Product Hunt
                   等平台最新、最实用的 AI 玩法，整理成能直接照着做的步骤。
                 </p>
                 <nav className="footer-links" aria-label="分类导航">

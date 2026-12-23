@@ -20,7 +20,7 @@ export default function AboutPage() {
         <h2>这是什么站？</h2>
         <p>
           AI 的新玩法每天都在各个平台冒出来：知乎上的实操帖、小红书上的出图教程、X
-          上的提示词技巧、Reddit 上的工具测评、Product Hunt
+          上的提示词技巧、Threads 上的短帖灵感、YouTube 上的实操演示、Reddit 上的工具测评、Product Hunt
           上的新产品。信息太多、太散，自己刷一圈要一小时。
         </p>
         <p>

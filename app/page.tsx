@@ -56,11 +56,11 @@ export default function HomePage() {
           刷到全网最新的 AI 玩法
         </h1>
         <p className="hero-sub">
-          我们每天联网扫一遍知乎、小红书、X、Reddit、Product Hunt，把真正能上手的新玩法挑出来，
+          我们每天联网扫一遍知乎、小红书、X、Threads、YouTube、Reddit、Product Hunt，把真正能上手的新玩法挑出来，
           写成一步步能照着做的教程。看完就能玩，不用自己大海捞针。
         </p>
         <p className="hero-sources">
-          数据来源：知乎 · 小红书 · X（推特）· Reddit · Product Hunt · Hacker News
+          数据来源：知乎 · 小红书 · X（推特）· Threads · YouTube · Reddit · Product Hunt · Hacker News
         </p>
         <SubscribeForm />
       </section>
