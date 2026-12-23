@@ -53,7 +53,6 @@ npm run build                # 生产构建验证
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | 网站公开地址，不带末尾斜杠 | `https://ai-playbook-daily.vercel.app` |
 | `RESEND_API_KEY` | Resend API Key | `re_xxxxxxxx` |
-| `RESEND_AUDIENCE_ID` | Resend 订阅名单（Audience）ID | `xxxxxxxx-xxxx-...` |
 | `RESEND_FROM` | 日报发件人，需在已验证域名下 | `AI 玩法日报 <digest@yourdomain.com>` |
 | `CRON_SECRET` | 定时任务鉴权密钥，自己生成一串随机字符 | 32 位以上随机串 |
 
@@ -63,7 +62,6 @@ npm run build                # 生产构建验证
 
 1. 注册 [resend.com](https://resend.com) 账号（免费额度：每月 3000 封、每天 100 封，起步够用）。
 2. **API Keys** 页面 → Create API Key，复制 `re_` 开头的密钥 → 填到 `RESEND_API_KEY`。
-3. **Audiences** 页面 → Create Audience（如命名 `daily-subscribers`），复制 Audience ID → 填到 `RESEND_AUDIENCE_ID`。
 4. **Domains** 页面 → Add Domain，添加自己的域名并按提示在 DNS 里加 SPF/DKIM 记录，验证通过后发件地址用该域名（如 `digest@yourdomain.com`）→ 填到 `RESEND_FROM`。
    - 暂时没有域名时，`RESEND_FROM` 可填 `AI 玩法日报 <onboarding@resend.dev>` 做测试，但只能发给注册邮箱本人，正式运营务必绑自己的域名，否则送达率很差、容易进垃圾箱。
 
@@ -125,7 +123,6 @@ npm run build                # 生产构建验证
 
 ## 常见问题
 
-- **订阅时提示"订阅系统还在配置中"**：`RESEND_API_KEY` / `RESEND_AUDIENCE_ID` / `RESEND_FROM` 没填或还是占位符。
 - **日报没发出去**：先在 Vercel 后台看 Cron Jobs 的执行日志；接口返回 `skipped` 说明 Resend 未配置，
   返回 401 说明 `CRON_SECRET` 与请求头不一致（手动测试时需带 `Authorization: Bearer <CRON_SECRET>`）。
 - **手动触发一次日报**（测试用）：

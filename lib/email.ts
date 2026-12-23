@@ -6,18 +6,16 @@ const RESEND_API = "https://api.resend.com";
 
 export interface ResendConfig {
   apiKey: string;
-  audienceId: string;
   from: string;
 }
 
 /** 读取 Resend 配置；未配置完整时返回 null（调用方据此优雅降级） */
 export function getResendConfig(): ResendConfig | null {
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  const audienceId = process.env.RESEND_AUDIENCE_ID?.trim();
   const from = process.env.RESEND_FROM?.trim();
-  if (!apiKey || !audienceId || !from) return null;
-  if (apiKey.includes("xxxx") || audienceId.includes("xxxx")) return null;
-  return { apiKey, audienceId, from };
+  if (!apiKey || !from) return null;
+  if (apiKey.includes("xxxx")) return null;
+  return { apiKey, from };
 }
 
 async function resendFetch(
@@ -35,19 +33,15 @@ async function resendFetch(
   });
 }
 
-/** 把邮箱加入 Resend Audience。已存在也视为成功。 */
+/** 把邮箱加入 Resend 全局联系人（订阅者名单）。已存在也视为成功。 */
 export async function addSubscriber(
   config: ResendConfig,
   email: string
 ): Promise<{ ok: boolean; error?: string }> {
-  const res = await resendFetch(
-    config,
-    `/audiences/${config.audienceId}/contacts`,
-    {
-      method: "POST",
-      body: JSON.stringify({ email, unsubscribed: false }),
-    }
-  );
+  const res = await resendFetch(config, "/contacts", {
+    method: "POST",
+    body: JSON.stringify({ email, unsubscribed: false }),
+  });
   if (res.ok) return { ok: true };
   const body = (await res.json().catch(() => ({}))) as { message?: string };
   // 重复订阅时 Resend 会报错，对用户来说等同于已订阅成功
@@ -62,10 +56,7 @@ interface ResendContact {
 
 /** 拉取全部未退订的订阅者邮箱 */
 export async function listSubscribers(config: ResendConfig): Promise<string[]> {
-  const res = await resendFetch(
-    config,
-    `/audiences/${config.audienceId}/contacts`
-  );
+  const res = await resendFetch(config, "/contacts");
   if (!res.ok) {
     throw new Error(`拉取订阅者失败：Resend 返回 ${res.status}`);
   }

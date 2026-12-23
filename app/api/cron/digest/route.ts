@@ -25,7 +25,7 @@ export async function GET(request: Request) {
   if (!config) {
     return NextResponse.json({
       ok: true,
-      skipped: "Resend 未配置（缺 RESEND_API_KEY / RESEND_AUDIENCE_ID / RESEND_FROM），本次未发送",
+      skipped: "Resend 未配置（缺 RESEND_API_KEY / RESEND_FROM），本次未发送",
       issue: issue.date,
     });
   }
