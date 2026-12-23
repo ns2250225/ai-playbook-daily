@@ -32,7 +32,7 @@ export const CATEGORY_EMOJI: Record<string, string> = {
 
 /** 社交分享封面图（og:image / twitter:image），1200×630 */
 export const OG_IMAGE = {
-  url: "/og.png",
+  url: "/opengraph-image",
   width: 1200,
   height: 630,
   alt: `${SITE_NAME}｜${SITE_TAGLINE}`,
