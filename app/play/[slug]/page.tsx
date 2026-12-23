@@ -76,19 +76,68 @@ export default async function PlayPage({
   const faq = buildFaq(play);
   const heat = Math.max(1, Math.min(5, play.heat));
 
+  const pageUrl = `${siteUrl()}/play/${play.slug}`;
+  const authorLd = {
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: siteUrl(),
+  };
+
   const articleLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: play.title,
     description: play.summary,
+    image: [`${siteUrl()}/opengraph-image`],
     inLanguage: "zh-CN",
     articleSection: play.category,
     keywords: play.tags.join(", "),
     datePublished: `${play.date}T08:30:00+08:00`,
-    url: `${siteUrl()}/play/${play.slug}`,
-    author: { "@type": "Organization", name: SITE_NAME, url: siteUrl() },
-    publisher: { "@type": "Organization", name: SITE_NAME, url: siteUrl() },
+    dateModified: `${play.date}T08:30:00+08:00`,
+    url: pageUrl,
+    mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+    author: authorLd,
+    publisher: authorLd,
     isBasedOn: play.source.url,
+  };
+
+  const howToLd = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: play.title,
+    description: play.summary,
+    image: [`${siteUrl()}/opengraph-image`],
+    inLanguage: "zh-CN",
+    datePublished: `${play.date}T08:30:00+08:00`,
+    author: authorLd,
+    step: play.how.map((step, i) => ({
+      "@type": "HowToStep",
+      position: i + 1,
+      name: `步骤 ${i + 1}：${step.slice(0, 18)}${step.length > 18 ? "…" : ""}`,
+      text: step,
+      url: `${pageUrl}#step-${i + 1}`,
+    })),
+  };
+
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "首页", item: siteUrl() },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: `${play.date} 一期`,
+        item: `${siteUrl()}/daily/${play.date}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: play.category,
+        item: `${siteUrl()}/category/${encodeURIComponent(play.category)}`,
+      },
+      { "@type": "ListItem", position: 4, name: play.title, item: pageUrl },
+    ],
   };
 
   const faqLd = {
@@ -106,6 +155,14 @@ export default async function PlayPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
       <script
         type="application/ld+json"
@@ -142,7 +199,7 @@ export default async function PlayPage({
         <h2>怎么玩：照着做就行</h2>
         <ol className="steps">
           {play.how.map((step, i) => (
-            <li key={i}>{step}</li>
+            <li key={i} id={`step-${i + 1}`}>{step}</li>
           ))}
         </ol>
 
