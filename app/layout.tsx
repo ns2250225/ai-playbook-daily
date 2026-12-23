@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 import SubscribeForm from "@/components/SubscribeForm";
+import { Analytics } from "@vercel/analytics/next";
 import { getUsedCategories } from "@/lib/content";
 import {
   CATEGORY_EMOJI,
@@ -120,6 +121,7 @@ export default function RootLayout({
             </div>
           </div>
         </footer>
+        <Analytics />
       </body>
     </html>
   );
