@@ -50,20 +50,34 @@ export async function addSubscriber(
 }
 
 interface ResendContact {
+  id: string;
   email: string;
   unsubscribed: boolean;
 }
 
-/** 拉取全部未退订的订阅者邮箱 */
+/** 拉取全部未退订的订阅者邮箱（Resend 默认每页 20 条，必须翻页） */
 export async function listSubscribers(config: ResendConfig): Promise<string[]> {
-  const res = await resendFetch(config, "/contacts");
-  if (!res.ok) {
-    throw new Error(`拉取订阅者失败：Resend 返回 ${res.status}`);
+  const emails: string[] = [];
+  let after: string | null = null;
+  for (let page = 0; page < 100; page++) {
+    const qs = new URLSearchParams({ limit: "100" });
+    if (after) qs.set("after", after);
+    const res = await resendFetch(config, `/contacts?${qs.toString()}`);
+    if (!res.ok) {
+      throw new Error(`拉取订阅者失败：Resend 返回 ${res.status}`);
+    }
+    const data = (await res.json()) as {
+      data?: ResendContact[];
+      has_more?: boolean;
+    };
+    const contacts = data.data ?? [];
+    for (const c of contacts) {
+      if (!c.unsubscribed && c.email) emails.push(c.email);
+    }
+    if (!data.has_more || contacts.length === 0) break;
+    after = contacts[contacts.length - 1].id;
   }
-  const data = (await res.json()) as { data?: ResendContact[] };
-  return (data.data ?? [])
-    .filter((c) => !c.unsubscribed && c.email)
-    .map((c) => c.email);
+  return emails;
 }
 
 function escapeHtml(s: string): string {
