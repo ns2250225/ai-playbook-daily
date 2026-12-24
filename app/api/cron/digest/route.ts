@@ -10,8 +10,11 @@ export const maxDuration = 60;
 export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET?.trim();
   if (secret) {
-    const auth = request.headers.get("authorization");
-    if (auth !== `Bearer ${secret}`) {
+    const token = request.headers
+      .get("authorization")
+      ?.replace(/^Bearer\s+/i, "")
+      .trim();
+    if (token !== secret) {
       return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 });
     }
   }
