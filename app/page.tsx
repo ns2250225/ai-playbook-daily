@@ -13,7 +13,10 @@ import { CATEGORY_EMOJI, SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/site
 export const metadata: Metadata = {
   title: `${SITE_NAME}｜每天 3 分钟，刷到全网最新的 AI 玩法`,
   description: SITE_DESCRIPTION,
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: { "application/rss+xml": [{ url: "/feed.xml", title: SITE_NAME }] },
+  },
 };
 
 export default function HomePage() {
