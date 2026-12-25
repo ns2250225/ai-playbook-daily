@@ -24,6 +24,20 @@ export async function GET(request: Request) {
     return NextResponse.json({ ok: true, skipped: "还没有任何一期内容" });
   }
 
+  // 日期校验：最新一期不是今天（北京时间）就跳过，避免推送延迟时重发旧期。
+  // 手动补发时可带 ?force=1 绕过。
+  const todayCN = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Shanghai",
+  }).format(new Date());
+  const force = new URL(request.url).searchParams.get("force") === "1";
+  if (issue.date !== todayCN && !force) {
+    return NextResponse.json({
+      ok: true,
+      skipped: `最新一期是 ${issue.date}，不是今天 ${todayCN}，跳过发送避免重复`,
+      issue: issue.date,
+    });
+  }
+
   const config = getResendConfig();
   if (!config) {
     return NextResponse.json({
