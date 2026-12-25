@@ -58,7 +58,7 @@ function buildFaq(play: PlayWithDate): { q: string; a: string }[] {
     },
     {
       q: "在哪里能每天看到这类新玩法？",
-      a: `${SITE_NAME}每天早上 8:30 更新一期，收集知乎、小红书、X、Threads、YouTube、Reddit 等平台的最新 AI 玩法。你可以在本站免费订阅邮箱日报，每天自动收到。`,
+      a: `${SITE_NAME}每天早上 7:00 发布新一期、8:30 把日报发到订阅邮箱，收集知乎、小红书、X、Threads、YouTube、Reddit 等平台的最新 AI 玩法。你可以在本站免费订阅邮箱日报，每天自动收到。`,
     },
   ];
 }

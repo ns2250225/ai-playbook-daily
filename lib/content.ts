@@ -87,11 +87,21 @@ export function getUsedCategories(): string[] {
   return [...new Set(getAllPlays().map((p) => p.category))];
 }
 
-/** 同分类相关玩法（详情页底部推荐） */
+/** 相关玩法（详情页底部推荐）：同标签优先，其次同分类，加强内链 */
 export function getRelatedPlays(play: PlayWithDate, limit = 3): PlayWithDate[] {
+  const tags = new Set(play.tags);
   return getAllPlays()
-    .filter((p) => p.slug !== play.slug && p.category === play.category)
-    .slice(0, limit);
+    .filter((p) => p.slug !== play.slug)
+    .map((p) => ({
+      p,
+      score:
+        p.tags.filter((t) => tags.has(t)).length * 2 +
+        (p.category === play.category ? 1 : 0),
+    }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((x) => x.p);
 }
 
 export function formatDateCN(date: string): string {
