@@ -38,6 +38,12 @@ export async function generateMetadata({
       publishedTime: `${play.date}T08:30:00+08:00`,
       tags: play.tags,
     },
+    twitter: {
+      card: "summary_large_image",
+      title: `${play.title}｜${SITE_NAME}`,
+      description: play.summary,
+      images: [OG_IMAGE.url],
+    },
   };
 }
 
