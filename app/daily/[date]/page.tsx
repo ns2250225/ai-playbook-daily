@@ -33,6 +33,12 @@ export async function generateMetadata({
       images: [OG_IMAGE],
       publishedTime: `${date}T08:30:00+08:00`,
     },
+    twitter: {
+      card: "summary_large_image",
+      title: `${issue.title}｜${SITE_NAME} ${date}`,
+      description,
+      images: [OG_IMAGE],
+    },
   };
 }
 
