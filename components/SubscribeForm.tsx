@@ -45,7 +45,7 @@ export default function SubscribeForm({ compact = false }: { compact?: boolean }
         <>
           <h2 className="subscribe-title">每天早上，把最新 AI 玩法送到你邮箱</h2>
           <p className="subscribe-desc">
-            免费订阅，每天 8:30 一封，3 分钟看完。不发广告，随时可退订。
+            免费订阅，每天 8:30 一封：6–8 条能照着做的 AI 玩法步骤，3 分钟看完。不发广告，随时可退订。
           </p>
         </>
       )}
